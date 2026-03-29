@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bagworks.fun — docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0a0a;--s1:#111111;--s2:#161616;--s3:#1e1e1e;
+  --b1:rgba(240,240,240,0.06);--b2:rgba(240,240,240,0.10);--b3:rgba(240,240,240,0.16);
+  --accent:#c9ef54;
+  --acid-dim:rgba(201,239,84,0.08);--acid-mid:rgba(201,239,84,0.16);--acid-line:rgba(201,239,84,0.28);
+  --text:#f0f0f0;--muted:#888888;
+  --sidebar:240px;--ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;line-height:1.6;overflow-x:hidden;font-size:16px;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(240,240,240,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(240,240,240,0.025) 1px,transparent 1px);background-size:40px 40px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(10,10,10,0.96);border-bottom:1px solid var(--b1);backdrop-filter:blur(16px);}
+.nav-left{display:flex;align-items:center;gap:20px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--accent);letter-spacing:-0.5px;}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);}
+.breadcrumb .sep{color:var(--s3);}
+.breadcrumb .cur{color:var(--text);}
+.nav-back{display:flex;align-items:center;gap:6px;padding:7px 14px;background:transparent;color:var(--muted);border:1px solid var(--b2);border-radius:6px;font-family:'Space Mono',monospace;font-size:13px;text-decoration:none;transition:all 0.15s;}
+.nav-back:hover{color:var(--text);border-color:var(--b3);}
+.nav-toggle{display:none;background:transparent;border:1px solid var(--b2);border-radius:6px;padding:7px 10px;color:var(--muted);cursor:pointer;font-size:18px;align-items:center;justify-content:center;}
+
+/* LAYOUT */
+.layout{display:flex;padding-top:57px;min-height:100vh;position:relative;z-index:1;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);position:fixed;top:57px;left:0;bottom:0;background:var(--s1);border-right:1px solid var(--b1);overflow-y:auto;padding:28px 0;transition:transform 0.25s var(--ease);z-index:100;}
+.sidebar-group{margin-bottom:28px;padding:0 16px;}
+.sidebar-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding-left:8px;}
+.sidebar-link{display:flex;align-items:center;gap:8px;padding:9px 8px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;border-radius:5px;border-left:2px solid transparent;transition:all 0.15s;}
+.sidebar-link i{font-size:15px;flex-shrink:0;}
+.sidebar-link:hover{color:var(--text);background:var(--s2);}
+.sidebar-link.active{color:var(--accent);border-left-color:var(--accent);background:var(--s2);}
+
+/* MAIN */
+.main{margin-left:var(--sidebar);flex:1;padding:56px 64px 80px;max-width:calc(100% - var(--sidebar));}
+
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99;}
+.overlay.show{display:block;}
+
+/* SECTIONS */
+.doc-section{margin-bottom:72px;padding-bottom:72px;border-bottom:1px solid var(--b1);}
+.doc-section:last-child{border-bottom:none;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.section-title{font-family:'Space Mono',monospace;font-size:clamp(26px,3vw,38px);font-weight:700;letter-spacing:-1px;line-height:1.1;margin-bottom:20px;}
+.section-intro{font-size:19px;color:var(--muted);line-height:1.7;margin-bottom:28px;max-width:680px;font-weight:500;}
+p{font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:16px;font-weight:400;}
+p strong{color:var(--text);font-weight:600;}
+
+/* CALLOUT */
+.callout{background:var(--s1);border:1px solid var(--b2);border-left:3px solid var(--accent);border-radius:6px;padding:16px 20px;margin:20px 0;}
+.callout-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.callout p{margin:0;font-size:16px;color:var(--text);font-weight:500;line-height:1.65;}
+
+/* PROBLEM FLOW */
+.problem-flow{display:flex;align-items:center;gap:0;margin:28px 0;overflow-x:auto;padding-bottom:4px;}
+.flow-step{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:100px;padding:16px 12px;background:var(--s1);border:1px solid var(--b1);border-radius:8px;text-align:center;flex:1;}
+.flow-step.danger{border-color:rgba(239,68,68,0.25);background:rgba(239,68,68,0.04);}
+.flow-icon{font-size:24px;display:flex;}
+.flow-label{font-family:'Space Mono',monospace;font-size:12px;color:var(--text);letter-spacing:0.5px;font-weight:700;}
+.flow-sub{font-size:13px;color:var(--muted);}
+.flow-arrow{color:var(--muted);font-size:18px;padding:0 4px;flex-shrink:0;display:flex;align-items:center;}
+
+/* USER FLOW */
+.user-flow{display:flex;flex-direction:column;gap:2px;margin:24px 0;}
+.uf-step{display:flex;align-items:flex-start;gap:16px;padding:16px;background:var(--s1);border:1px solid var(--b1);border-radius:8px;transition:border-color 0.15s;}
+.uf-step:hover{border-color:var(--acid-line);}
+.uf-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);background:var(--acid-dim);border:1px solid var(--acid-line);border-radius:4px;padding:2px 8px;flex-shrink:0;margin-top:2px;}
+.uf-icon{width:36px;height:36px;background:var(--acid-dim);border:1px solid var(--acid-line);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.uf-icon i.ph-duotone{font-size:18px;color:rgba(201,239,84,0.35);}
+.uf-icon i.ph-duotone::before{color:var(--accent) !important;opacity:1 !important;}
+.uf-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.uf-desc{font-size:15px;color:var(--muted);line-height:1.6;font-weight:400;}
+
+/* STREAK MILESTONES */
+.milestones-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0;}
+.milestone-card{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:20px 16px;text-align:center;}
+.milestone-card.bronze{border-color:rgba(180,120,60,0.3);}
+.milestone-card.silver{border-color:rgba(180,180,180,0.3);}
+.milestone-card.gold{border-color:rgba(245,200,66,0.3);}
+.milestone-card.diamond{border-color:rgba(130,200,255,0.35);background:rgba(130,200,255,0.03);}
+.m-icon{font-size:32px;margin-bottom:10px;display:block;}
+.m-days{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--text);display:block;}
+.m-name{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:4px;display:block;letter-spacing:0.5px;}
+
+/* VESTING */
+.vest-track{display:flex;gap:4px;margin-bottom:8px;}
+.vest-seg{flex:1;height:8px;border-radius:2px;}
+.vest-seg.now{background:var(--accent);}
+.vest-seg.soon{background:rgba(201,239,84,0.2);border:1px solid var(--acid-line);}
+.vest-labels{display:flex;gap:4px;}
+.vest-lbl{flex:1;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);text-align:center;}
+.vest-lbl.now{color:var(--accent);}
+.vest-amounts{display:flex;gap:4px;margin-top:4px;}
+.vest-amt{flex:1;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);text-align:center;font-weight:700;}
+.vest-amt.now{color:var(--text);}
+
+/* KOL COMPARE */
+.kol-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.kol-col{background:var(--s1);border:1px solid var(--b1);border-radius:10px;padding:18px;overflow:hidden;}
+.kol-col.before{border-color:rgba(239,68,68,0.2);}
+.kol-col.after{border-color:var(--acid-line);}
+.kol-col-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.kol-col.before .kol-col-label{color:rgba(239,68,68,0.7);}
+.kol-col.after .kol-col-label{color:var(--accent);}
+.kol-flow-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--b1);font-size:14px;font-weight:500;color:var(--muted);line-height:1.4;}
+.kol-flow-item:last-child{border-bottom:none;}
+.kol-flow-item i{font-size:14px;flex-shrink:0;margin-top:1px;}
+.kol-col.before .kol-flow-item i::before{color:rgba(239,68,68,0.7) !important;}
+.kol-col.before .kol-flow-item i{color:rgba(239,68,68,0.2);}
+.kol-col.after .kol-flow-item i::before{color:var(--accent) !important;}
+.kol-col.after .kol-flow-item i{color:rgba(201,239,84,0.2);}
+
+/* FEATURE CARDS */
+.feature-detail{background:var(--s1);border:1px solid var(--b1);border-radius:10px;padding:24px;margin-bottom:12px;position:relative;overflow:hidden;}
+.feature-detail.launch::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);}
+.feature-detail.soon::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--b2);}
+.feature-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.feature-icon{width:40px;height:40px;background:var(--acid-dim);border:1px solid var(--acid-line);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.feature-icon i.ph-duotone{font-size:20px;color:rgba(201,239,84,0.3);}
+.feature-icon i.ph-duotone::before{color:var(--accent) !important;opacity:1 !important;}
+.feature-icon.soon-icon{background:var(--s2);border-color:var(--b2);}
+.feature-icon.soon-icon i.ph-duotone{color:rgba(136,136,136,0.25);}
+.feature-icon.soon-icon i.ph-duotone::before{color:var(--muted) !important;}
+.feature-title{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--text);flex:1;}
+.badge{font-family:'Space Mono',monospace;font-size:9px;padding:3px 8px;border-radius:3px;font-weight:700;white-space:nowrap;}
+.badge-launch{background:var(--accent);color:#0a0a0a;}
+.badge-soon{background:transparent;border:1px solid var(--acid-line);color:var(--accent);opacity:0.65;}
+
+/* STACK TABLE */
+.stack-table{width:100%;border-collapse:collapse;margin:20px 0;}
+.stack-table tr{border-bottom:1px solid var(--b1);}
+.stack-table tr:last-child{border-bottom:none;}
+.stack-table td{padding:16px 14px;font-size:15px;vertical-align:middle;}
+.stack-table td:first-child{width:48px;text-align:center;}
+.stack-table td:nth-child(2){font-family:'Space Mono',monospace;color:var(--accent);font-size:12px;width:130px;}
+.stack-table td:nth-child(3){color:var(--text);font-weight:700;width:120px;}
+.stack-table td:last-child{color:var(--muted);font-weight:400;}
+.stack-table tbody tr:hover td{background:var(--s2);}
+.stack-icon i.ph-duotone{font-size:20px;color:rgba(201,239,84,0.3);}
+.stack-icon i.ph-duotone::before{color:var(--accent) !important;opacity:1 !important;}
+
+/* ROADMAP */
+.roadmap{display:flex;flex-direction:column;gap:2px;margin:20px 0;}
+.roadmap-item{display:flex;gap:16px;padding:20px;background:var(--s1);border:1px solid var(--b1);border-radius:8px;}
+.roadmap-item.active{border-color:var(--acid-line);}
+.roadmap-phase{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;width:72px;flex-shrink:0;padding-top:2px;}
+.roadmap-item.active .roadmap-phase{color:var(--accent);}
+.roadmap-title{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.roadmap-desc{font-size:15px;color:var(--muted);line-height:1.65;margin:0;font-weight:400;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--b1);padding:20px 0;}
+.faq-item:first-child{padding-top:0;}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px;}
+.faq-a{font-size:15px;color:var(--muted);line-height:1.8;font-weight:400;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;padding:40px 24px 60px;max-width:100%;}
+  .nav-toggle{display:flex;}
+  .breadcrumb{display:none;}
+  .milestones-grid{grid-template-columns:repeat(2,1fr);}
+  .kol-compare{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  nav{padding:12px 16px;}
+  .main{padding:32px 16px 60px;}
+  .milestones-grid{grid-template-columns:repeat(2,1fr);}
+  .problem-flow{flex-wrap:nowrap;}
+  .uf-step{gap:12px;}
+}
+@media(min-width:1400px){
+  .kol-compare{grid-template-columns:1fr 1fr;}
+  .milestones-grid{gap:16px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="index.html" class="logo">bagworks</a>
+    <div class="breadcrumb">
+      <span class="sep">/</span>
+      <span class="cur">docs</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <a href="index.html" class="nav-back">
+      <i class="ph-duotone ph-arrow-left" style="font-size:13px;color:rgba(201,239,84,0.6);"></i>
+      back to site
+    </a>
+    <button class="nav-toggle" onclick="toggleSidebar()">
+      <i class="ph-duotone ph-list" style="font-size:16px;color:var(--muted);"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-group">
+      <div class="sidebar-label">overview</div>
+      <a href="#problem" class="sidebar-link active" onclick="closeSidebar()"><i class="ph-duotone ph-warning-circle"></i> the problem</a>
+      <a href="#solution" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-lightbulb"></i> the solution</a>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-label">features</div>
+      <a href="#bag-verification" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-shield-check"></i> bag verification</a>
+      <a href="#hold-streaks" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-fire"></i> hold streaks</a>
+      <a href="#bounty-escrow" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-vault"></i> bounty escrow</a>
+      <a href="#kol-marketplace" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-handshake"></i> kol marketplace</a>
+      <a href="#bag-health" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-chart-line-up"></i> bag health score</a>
+      <a href="#xp-leaderboard" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-crown"></i> xp + leaderboard</a>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-label">protocol</div>
+      <a href="#tech-stack" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-stack"></i> tech stack</a>
+      <a href="#roadmap" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-road-horizon"></i> roadmap</a>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-label">help</div>
+      <a href="#faq" class="sidebar-link" onclick="closeSidebar()"><i class="ph-duotone ph-chat-circle-question"></i> faq</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- PROBLEM -->
+    <div class="doc-section" id="problem">
+      <div class="eyebrow">// 01 — overview</div>
+      <h2 class="section-title">the problem</h2>
+      <p class="section-intro">every memecoin on solana follows the same pattern. it doesn't have to.</p>
+
+      <div class="problem-flow">
+        <div class="flow-step">
+          <div class="flow-icon"><i class="ph-duotone ph-rocket-launch" style="font-size:24px;color:rgba(201,239,84,0.3);"></i></div>
+          <div class="flow-label">launch</div>
+          <div class="flow-sub">token goes live</div>
+        </div>
+        <div class="flow-arrow"><i class="ph-duotone ph-arrow-right"></i></div>
+        <div class="flow-step">
+          <div class="flow-icon"><i class="ph-duotone ph-chart-line-up" style="font-size:24px;color:rgba(201,239,84,0.3);"></i></div>
+          <div class="flow-label">hype</div>
+          <div class="flow-sub">community pumps</div>
+        </div>
+        <div class="flow-arrow"><i class="ph-duotone ph-arrow-right"></i></div>
+        <div class="flow-step danger">
+          <div class="flow-icon"><i class="ph-duotone ph-trend-down" style="font-size:24px;color:rgba(239,68,68,0.4);"></i></div>
+          <div class="flow-label">dump</div>
+          <div class="flow-sub">no reason to hold</div>
+        </div>
+        <div class="flow-arrow"><i class="ph-duotone ph-arrow-right"></i></div>
+        <div class="flow-step danger">
+          <div class="flow-icon"><i class="ph-duotone ph-skull" style="font-size:24px;color:rgba(239,68,68,0.4);"></i></div>
+          <div class="flow-label">death</div>
+          <div class="flow-sub">community gone</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">// the real issue</div>
+        <p>this is not a marketing problem. it is not a liquidity problem. it is a <strong>structural incentive problem.</strong> holding is a silent, solitary act that nobody rewards, nobody sees, and nobody recognizes.</p>
+      </div>
+
+      <p>tom (@SolportTom), operator of BONKfun, proved the appetite for structured holder incentives with a $50,000 bounty program. the response was massive — but his own words captured the limit:</p>
+
+      <div style="margin:20px 0;background:var(--s1);border:1px solid var(--b2);border-radius:8px;padding:20px;">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;">@SolportTom · march 2026</div>
+        <p style="color:var(--text);font-size:14px;line-height:1.7;margin:0;font-style:italic;">"Spent a bunch of time talking to bagworkers last night. I realized they have zero incentive to even try anymore. This does not solve the issue, but it is a start."</p>
+        <a href="https://x.com/SolportTom/status/2036502343454433360" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;">
+          <i class="ph-duotone ph-arrow-square-out" style="font-size:13px;"></i> view on X
+        </a>
+      </div>
+
+      <p>one-time cash payments have no compounding incentive to stay. no identity beyond a single campaign. the problem restarts every cycle.</p>
+    </div>
+
+    <!-- SOLUTION -->
+    <div class="doc-section" id="solution">
+      <div class="eyebrow">// 02 — overview</div>
+      <h2 class="section-title">the solution</h2>
+      <p class="section-intro">bagworks.fun is infrastructure — the layer any solana memecoin community can plug into.</p>
+
+      <div class="callout">
+        <div class="callout-label">// core principle</div>
+        <p><strong>no protocol token.</strong> bagworkers earn in the native token of the project they support. bonk holders earn bonk. wif holders earn wif. bagworks takes a small flat fee on bounty listings only.</p>
+      </div>
+
+      <p style="margin-bottom:20px;">the behavioral shift: the question stops being <em style="color:var(--text);">"should I sell today?"</em> and becomes <em style="color:var(--accent);">"what do I lose by selling today?"</em></p>
+
+      <div class="user-flow">
+        <div class="uf-step">
+          <div class="uf-num">01</div>
+          <div class="uf-icon"><i class="ph-duotone ph-wallet"></i></div>
+          <div>
+            <div class="uf-title">connect wallet</div>
+            <div class="uf-desc">one click. privy.io links your solana wallet to your x identity.</div>
+          </div>
+        </div>
+        <div class="uf-step">
+          <div class="uf-num">02</div>
+          <div class="uf-icon"><i class="ph-duotone ph-shield-check"></i></div>
+          <div>
+            <div class="uf-title">verify your bag</div>
+            <div class="uf-desc">helius reads your token balance in real time — not a screenshot, not a claim.</div>
+          </div>
+        </div>
+        <div class="uf-step">
+          <div class="uf-num">03</div>
+          <div class="uf-icon"><i class="ph-duotone ph-medal"></i></div>
+          <div>
+            <div class="uf-title">soulbound badge mints</div>
+            <div class="uf-desc">metaplex core mints a verified holder badge. public, permanent, unfakeable.</div>
+          </div>
+        </div>
+        <div class="uf-step">
+          <div class="uf-num">04</div>
+          <div class="uf-icon"><i class="ph-duotone ph-fire"></i></div>
+          <div>
+            <div class="uf-title">hold streak begins</div>
+            <div class="uf-desc">daily onchain snapshots track your position. every day held builds your streak.</div>
+          </div>
+        </div>
+        <div class="uf-step">
+          <div class="uf-num">05</div>
+          <div class="uf-icon"><i class="ph-duotone ph-vault"></i></div>
+          <div>
+            <div class="uf-title">earn from bounties</div>
+            <div class="uf-desc">complete content bounties. rewards in native tokens — always. vesting enforces you don't dump.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="doc-section" id="bag-verification">
+      <div class="eyebrow">// 03 — features</div>
+      <h2 class="section-title">features in detail</h2>
+      <p class="section-intro">six features. one idea: make holding visible, verifiable, and worth something.</p>
+
+      <div class="feature-detail launch">
+        <div class="feature-header">
+          <div class="feature-icon"><i class="ph-duotone ph-shield-check"></i></div>
+          <div class="feature-title">universal bag verification</div>
+          <span class="badge badge-launch">AT LAUNCH</span>
+        </div>
+        <p>any holder of any solana token can verify their bag — no dev permission needed. helius reads your balance via rpc. a soulbound <strong>verified holder</strong> badge mints via metaplex core. public, permanent, unfakeable.</p>
+        <div class="callout" style="margin-top:14px;">
+          <div class="callout-label">// key design decision</div>
+          <p>tokens do not need to register on bagworks. bonk, wif, popcat, billy — any token, immediately. communities self-organize and arrive. the protocol serves them.</p>
+        </div>
+      </div>
+
+      <div class="feature-detail launch" id="hold-streaks">
+        <div class="feature-header">
+          <div class="feature-icon"><i class="ph-duotone ph-fire"></i></div>
+          <div class="feature-title">hold streaks</div>
+          <span class="badge badge-launch">AT LAUNCH</span>
+        </div>
+        <p>every day held without selling adds to your streak. daily helius webhooks verify positions. selling more than 20% breaks it — the buffer exists because life happens.</p>
+
+        <div class="milestones-grid">
+          <div class="milestone-card bronze">
+            <span class="m-icon">🥉</span>
+            <span class="m-days">7d</span>
+            <span class="m-name">BRONZE HANDS</span>
+          </div>
+          <div class="milestone-card silver">
+            <span class="m-icon">🥈</span>
+            <span class="m-days">30d</span>
+            <span class="m-name">SILVER HANDS</span>
+          </div>
+          <div class="milestone-card gold">
+            <span class="m-icon">🥇</span>
+            <span class="m-days">90d</span>
+            <span class="m-name">GOLD HANDS</span>
+          </div>
+          <div class="milestone-card diamond">
+            <span class="m-icon">💎</span>
+            <span class="m-days">365d</span>
+            <span class="m-name">DIAMOND HANDS</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:12px;">each badge is soulbound — boosts xp multipliers and unlocks exclusive bounties.</p>
+      </div>
+
+      <div class="feature-detail launch" id="bounty-escrow">
+        <div class="feature-header">
+          <div class="feature-icon"><i class="ph-duotone ph-vault"></i></div>
+          <div class="feature-title">content bounty escrow</div>
+          <span class="badge badge-launch">AT LAUNCH</span>
+        </div>
+        <p>any holder can create a bounty — no dev permission. native tokens deposited into a trustless anchor escrow. bagworkers submit proof. helius verifies engagement. auto payout.</p>
+
+        <div style="margin:16px 0 4px;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">anti-dump vesting — 50,000 BONK example</div>
+        <div class="vest-track">
+          <div class="vest-seg now"></div>
+          <div class="vest-seg soon"></div>
+          <div class="vest-seg soon"></div>
+          <div class="vest-seg soon"></div>
+        </div>
+        <div class="vest-labels">
+          <div class="vest-lbl now">day 0</div>
+          <div class="vest-lbl">week 1</div>
+          <div class="vest-lbl">week 2</div>
+          <div class="vest-lbl">week 3</div>
+        </div>
+        <div class="vest-amounts">
+          <div class="vest-amt now">12,500</div>
+          <div class="vest-amt">12,500</div>
+          <div class="vest-amt">12,500</div>
+          <div class="vest-amt">12,500</div>
+        </div>
+        <p style="margin-top:12px;font-size:12px;color:var(--muted);">dump your position in week one → forfeit 75%. enforced by anchor contract. no admin override.</p>
+      </div>
+
+      <div class="feature-detail soon" id="kol-marketplace">
+        <div class="feature-header">
+          <div class="feature-icon soon-icon"><i class="ph-duotone ph-handshake"></i></div>
+          <div class="feature-title">kol marketplace + trust score</div>
+          <span class="badge badge-soon">COMING SOON</span>
+        </div>
+
+        <div class="kol-compare">
+          <div class="kol-col before">
+            <div class="kol-col-label"><i class="ph-duotone ph-x-circle"></i> before bagworks</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-eye-slash"></i>dev sends tokens privately</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-megaphone"></i>kol posts bullish content</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-users"></i>community buys in</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-trend-down"></i>kol dumps within 48h</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-warning"></i>zero consequences</div>
+          </div>
+          <div class="kol-col after">
+            <div class="kol-col-label"><i class="ph-duotone ph-check-circle"></i> with bagworks</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-eye"></i>deal public in anchor escrow</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-link"></i>wallet linked to x identity</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-timer"></i>tokens vest on schedule</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-chart-bar"></i>trust score updates live</div>
+            <div class="kol-flow-item"><i class="ph-duotone ph-file-text"></i>full history permanent</div>
+          </div>
+        </div>
+        <p style="margin:0;font-size:12px;">trust score 0–1000. calculated from full onchain history. diamond kol = 800+. flagged = 0–199.</p>
+      </div>
+
+      <div class="feature-detail soon" id="bag-health">
+        <div class="feature-header">
+          <div class="feature-icon soon-icon"><i class="ph-duotone ph-chart-line-up"></i></div>
+          <div class="feature-title">bag health score</div>
+          <span class="badge badge-soon">COMING SOON</span>
+        </div>
+        <p>real-time quality index for every tracked token. computed from active streaks %, bounty activity, wallet distribution, net buy/sell pressure. fully public. what dexscreener can't show you — actual community conviction.</p>
+      </div>
+
+      <div class="feature-detail soon" id="xp-leaderboard">
+        <div class="feature-header">
+          <div class="feature-icon soon-icon"><i class="ph-duotone ph-crown"></i></div>
+          <div class="feature-title">cross-token xp + global leaderboard</div>
+          <span class="badge badge-soon">COMING SOON</span>
+        </div>
+        <p>every action generates xp across all tokens. when a memecoin dies — your xp survives. cross-token identity persists and compounds forever.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <span style="font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border-radius:4px;background:var(--s2);border:1px solid var(--b1);color:var(--muted);">rookie bagworker</span>
+          <span style="color:var(--muted);font-size:14px;align-self:center;">→</span>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border-radius:4px;background:var(--s2);border:1px solid var(--b1);color:var(--muted);">grinder</span>
+          <span style="color:var(--muted);font-size:14px;align-self:center;">→</span>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border-radius:4px;background:var(--s2);border:1px solid var(--b1);color:var(--muted);">veteran trencher</span>
+          <span style="color:var(--muted);font-size:14px;align-self:center;">→</span>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border-radius:4px;background:var(--s2);border:1px solid var(--b1);color:var(--muted);">og bagworker</span>
+          <span style="color:var(--muted);font-size:14px;align-self:center;">→</span>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;padding:4px 10px;border-radius:4px;background:var(--acid-dim);border:1px solid var(--acid-line);color:var(--accent);">legendary bag</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="doc-section" id="tech-stack">
+      <div class="eyebrow">// 04 — protocol</div>
+      <h2 class="section-title">tech stack</h2>
+      <p class="section-intro">every component chosen for a reason. no bloat.</p>
+
+      <table class="stack-table">
+        <tbody>
+          <tr>
+            <td><div class="stack-icon"><i class="ph-duotone ph-circles-three"></i></div></td>
+            <td>blockchain</td><td>Solana</td>
+            <td>fast finality, sub-cent fees — the only chain where memecoin infrastructure makes sense</td>
+          </tr>
+          <tr>
+            <td><div class="stack-icon"><i class="ph-duotone ph-code"></i></div></td>
+            <td>programs</td><td>Anchor</td>
+            <td>rust-based framework. handles bounty escrow, badge logic, all onchain state</td>
+          </tr>
+          <tr>
+            <td><div class="stack-icon"><i class="ph-duotone ph-medal"></i></div></td>
+            <td>badges</td><td>Metaplex Core</td>
+            <td>non-transferable nfts with dynamic metadata. cheap, fast, soulbound</td>
+          </tr>
+          <tr>
+            <td><div class="stack-icon"><i class="ph-duotone ph-lightning"></i></div></td>
+            <td>rpc + data</td><td>Helius</td>
+            <td>real-time balance reads, daily streak webhooks, das api for token data</td>
+          </tr>
+          <tr>
+            <td><div class="stack-icon"><i class="ph-duotone ph-lock-key"></i></div></td>
+            <td>auth</td><td>Privy.io</td>
+            <td>links x oauth + solana wallet in one flow. embedded wallets for non-crypto users</td>
+          </tr>
+          <tr>
+            <td><div class="stack-icon"><i class="ph-duotone ph-browser"></i></div></td>
+            <td>frontend</td><td>Next.js</td>
+            <td>web app, wallet adapter, privy auth, deployed on vercel</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="callout-label">// why solana</div>
+        <p>minting a badge costs under $0.01. creating a bounty costs under $0.05. at ethereum gas prices, the entire protocol economics break.</p>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="doc-section" id="roadmap">
+      <div class="eyebrow">// 05 — protocol</div>
+      <h2 class="section-title">roadmap</h2>
+      <p class="section-intro">two phases. prove it, then scale it.</p>
+
+      <div class="roadmap">
+        <div class="roadmap-item active">
+          <div class="roadmap-phase">phase 1</div>
+          <div>
+            <div class="roadmap-title">MVP — at launch</div>
+            <p class="roadmap-desc">bag verification + hold streaks + content bounty escrow. three features, end-to-end on solana. full user journey in under three minutes. colosseum frontier hackathon submission.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">phase 2</div>
+          <div>
+            <div class="roadmap-title">full protocol — post-hackathon</div>
+            <p class="roadmap-desc">kol marketplace · trust score · raid bounties · hold bounties · bag health score · stake your claim · cross-token xp + leaderboard · protocol governance · premium subscriptions.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-phase">grants</div>
+          <div>
+            <div class="roadmap-title">ecosystem funding</div>
+            <p class="roadmap-desc">solana foundation developer grant (up to $25k) · security audit grant (up to $25k) · superteam grants ($5k–$50k) · colosseum accelerator pre-seed ($250k via hackathon).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="doc-section" id="faq">
+      <div class="eyebrow">// 06 — help</div>
+      <h2 class="section-title">FAQ</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">does my token need to be listed on bagworks?</div>
+        <div class="faq-a">no. any holder of any solana token can verify their bag immediately. tokens join through holder demand. if you hold it, you can bagwork it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">is there a bagworks token?</div>
+        <div class="faq-a">no. there is no protocol token. bagworkers earn in the native token of the project they support. bagworks takes a small flat fee in SOL on bounty listings only.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">what happens if i sell part of my position?</div>
+        <div class="faq-a">you can sell up to 20% without breaking your streak. the buffer exists because people have emergencies. selling more than 20% in a single day resets your streak to zero.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">how does the bounty vesting work?</div>
+        <div class="faq-a">25% is available immediately. 75% vests over three weeks — 25% per week. dump your token position before vesting ends and you forfeit all remaining rewards. enforced by anchor contract, no admin override.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">is bagworks free for holders?</div>
+        <div class="faq-a">yes. bag verification, hold streaks, and bounty participation are free. token teams pay to list bounties. the protocol charges holders nothing.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">is the code open source?</div>
+        <div class="faq-a">the anchor programs will be open source and verified onchain. no hidden logic, no admin keys, no ability to rug.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+
+const sections=document.querySelectorAll('[id]');
+const links=document.querySelectorAll('.sidebar-link');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-15% 0px -75% 0px'});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
