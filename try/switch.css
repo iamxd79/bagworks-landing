@@ -1,0 +1,2 @@
+.sw{position:fixed;z-index:50;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:14px;background:#0d0f08;box-shadow:0 0 0 1px #ffffff2e,0 10px 30px #0005;font:600 14px/1 system-ui,sans-serif;white-space:nowrap}
+.sw a{padding:12px 15px;border-radius:10px;color:#fff;text-decoration:none}.sw a[aria-current]{background:#fff;color:#0d0f08}

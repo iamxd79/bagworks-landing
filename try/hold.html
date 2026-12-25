@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>bagworks, make people work for their bag</title><meta name="robots" content="noindex">
+<meta name="description" content="Prove your bag, hold it every day and earn in the token you already hold. On Solana.">
+<link rel="icon" href="logo.svg"><link rel="preload" href="f/anybody.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="switch.css">
+<style>
+@font-face{font-family:Any;src:url(f/anybody.woff2);font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Hank;src:url(f/hanken.woff2);font-weight:100 900;font-display:swap}
+:root{--lime:#c9ef54;--ink:#0d0f08;--soft:#4a5038;--line:#0d0f0826;--g:clamp(20px,4.4vw,72px);--bronze:#e39a5b;--silver:#cfd5da;--gold:#ffc931;--diamond:#8fe6f7}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{font:500 18px/1.5 Hank,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:Any,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.94;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:650 17px/1 Hank;text-decoration:none;cursor:pointer;transition:translate .15s}.btn:active{translate:0 2px}.btn:disabled{opacity:.6}
+.btn.q{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+/* first screen */
+.top{background:var(--lime);min-height:100svh;display:grid;grid-template-rows:auto 1fr;overflow:clip;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px var(--g)}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 Any;letter-spacing:-.03em;text-decoration:none;min-height:44px}.logo svg{width:32px}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:20px;padding:0 var(--g) 0;max-width:1680px;width:100%;margin:auto;height:100%}
+.say{align-self:center;padding-bottom:7vh;position:relative;z-index:2}
+h1{font-size:clamp(52px,8.1vw,142px)}h1 span{display:block;white-space:nowrap}#bagw{font-stretch:calc(68% + var(--p,0)*50%);font-weight:900}
+.say p{font-size:clamp(18px,1.5vw,24px);line-height:1.4;max-width:25em;margin:28px 0 26px}.row{display:flex;gap:10px;flex-wrap:wrap}
+.bag{position:relative;align-self:end;display:grid;justify-items:center}
+#hold{border:0;background:none;padding:0;width:min(100%,82vh);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:inherit;display:block;-webkit-tap-highlight-color:transparent}#hold:active{cursor:grabbing}#hold svg{display:block;width:100%;overflow:visible;pointer-events:none}
+#hold:focus-visible{outline-offset:-6px;border-radius:30px}
+.day{position:absolute;top:0;left:0;right:0;text-align:center;font:800 clamp(24px,2.4vw,38px)/1.1 Any;letter-spacing:-.03em;font-variant-numeric:tabular-nums;pointer-events:none}.day small{display:block;font:500 17px/1.4 Hank;letter-spacing:0;margin-top:6px}
+.stk{transform-box:fill-box;transform-origin:center;opacity:0;scale:1.8;transition:scale .28s cubic-bezier(.2,1.4,.4,1),opacity .1s}.stk.on{opacity:1;scale:1}
+.stk.off{transition:transform .8s cubic-bezier(.5,0,.9,.6),opacity .2s .6s;transform:translateY(420px) rotate(60deg);opacity:0;scale:1}
+/* body */
+section.s{padding:clamp(80px,10vw,160px) var(--g) 0;max-width:1680px;margin:auto}
+h2{font-size:clamp(40px,5.6vw,96px)}.s h2{max-width:13em}
+.step{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,110px);align-items:center;padding:clamp(48px,6vw,92px) 0}
+.step h3{font-size:clamp(30px,3.2vw,52px);margin-bottom:16px}.step p{max-width:30em;color:var(--soft);font-size:19px}
+.demo{background:#f2f4ea;border-radius:28px;padding:clamp(22px,3vw,44px);min-height:360px;display:grid;align-content:center;gap:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:#fff;font:650 17px/1 Hank;color:var(--ink);cursor:pointer}.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.proof{display:grid;gap:0;font-size:19px}.proof li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1.5px solid var(--line);opacity:0;translate:0 8px;animation:in .35s forwards;animation-delay:calc(var(--i)*.22s)}.proof{list-style:none;padding:0}.proof b{font-weight:700;text-align:right}@keyframes in{to{opacity:1;translate:0}}
+.year{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:5px}.year i{aspect-ratio:1;border-radius:4px;background:#dfe3d2}.year i.on{background:var(--ink)}.year i.a{background:var(--bronze)}.year i.b{background:var(--silver);box-shadow:inset 0 0 0 1px #0003}.year i.c{background:var(--gold)}.year i.d{background:var(--diamond)}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px;font-weight:650}.key span{display:flex;align-items:center;gap:8px}.key i{width:16px;height:16px;border-radius:5px}
+.vest{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.vest button{border:0;border-radius:16px;background:var(--lime);min-height:150px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font:650 16px/1.2 Hank;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,translate .25s}.vest b{font:800 clamp(17px,1.7vw,27px)/1 Any;letter-spacing:-.03em}.vest .lost{background:#dfe3d2;color:#5b6150;translate:0 10px}.vest .lost b{text-decoration:line-through;text-decoration-thickness:2px}
+.out{font-size:19px;font-weight:650;min-height:3em}
+.lists{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,7vw,130px);padding-top:clamp(40px,5vw,80px)}.lists h3{font-size:30px;margin-bottom:14px}.lists dl>div{padding:18px 0;border-top:1.5px solid var(--line)}dt{font-weight:700;font-size:21px}dd{margin:3px 0 0;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding-top:clamp(50px,6vw,90px)}.facts p{font-size:19px;color:var(--soft);max-width:24em}.facts b{display:block;font:900 clamp(70px,13vw,220px)/.85 Any;letter-spacing:-.05em;color:var(--ink);margin-bottom:18px}
+.join{background:var(--lime);margin-top:clamp(90px,11vw,170px);padding:clamp(70px,8vw,130px) var(--g) 130px}.join>div{max-width:1540px;margin:auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,7vw,130px);align-items:start}.join p{font-size:20px;max-width:26em;margin-top:22px}
+form{display:grid;gap:16px}label{font-weight:650;display:grid;gap:7px}label small{font-weight:500;font-size:16px}input{width:100%;min-height:56px;border-radius:14px;border:2px solid var(--ink);background:#fff;padding:0 16px;font:500 18px Hank;color:var(--ink)}input:focus{outline:3px solid #0d0f0855;outline-offset:2px}input[aria-invalid]{border-color:#b3261e;background:#fff3f0}.at{position:relative}.at:before{content:"@";position:absolute;left:16px;top:14px}.at input{padding-left:38px}[role=status]{min-height:1.5em;font-weight:650;margin:0!important;font-size:17px!important}form .btn{min-height:60px;font-size:19px}.note{font-size:16px!important;margin:0!important}
+.done h3{font-size:clamp(34px,4vw,60px)}.done .btn{margin-top:24px}
+footer{background:var(--ink);color:#fff;padding:30px var(--g) 100px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 30px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}footer div{display:flex;gap:24px}footer :focus-visible{outline-color:var(--lime)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:0}.say{padding:4px 0 0}h1{font-size:clamp(38px,12.7vw,96px)}.say p{margin:14px 0 16px;font-size:17px}.say .q{display:none}nav .btn{display:none}#hold{width:min(88vw,41svh)}.bag{margin-top:18px;padding-top:62px}.day{font-size:26px}.day small{font-size:16px;margin-top:2px}.step,.lists,.join>div{grid-template-columns:1fr}.demo{min-height:0;border-radius:22px}.vest button{min-height:120px;padding:10px;font-size:15px}.vest b{font-size:15px}.facts b{font-size:21vw}}
+@media(max-width:860px) and (max-height:640px){.say p{display:none}.say .row{margin-top:12px}}
+@media(min-width:861px) and (max-height:720px){h1{font-size:min(8.1vw,15.5vh)}.say p{margin:16px 0}}
+@media(max-height:460px) and (min-width:600px){.top{min-height:460px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stk,.vest button{transition:none!important}.proof li{animation-duration:.01s}}
+</style></head><body>
+<div class="top"><nav><a class="logo" href="#"><svg viewBox="0 0 218 288" aria-hidden="true" style="width:26px"><use href="#b"/></svg>bagworks</a><a class="btn" href="#waitlist">Join waitlist</a></nav>
+<main class="hero"><div class="say"><h1><span>make people</span><span>work for</span><span id="bagw">their bag.</span></h1><p>Prove what you hold, keep it every day, and earn in the token you already believe in. Any token on Solana.</p><div class="row"><a class="btn" href="#waitlist">Secure my spot</a><a class="btn q" href="../docs.html">Read the docs</a></div></div>
+<div class="bag"><div class="day" aria-live="off"><span id="d">Press and hold</span><small id="dn">A year of holding, in nine seconds</small></div>
+<button id="hold" aria-describedby="dn" aria-label="Press and hold the bag to build a streak"><svg viewBox="0 0 640 660"><defs><g id="b"><path transform="translate(-141 -106)" fill="currentColor" d="M189.06 211.092C194.909 204.59 201.573 199.292 209.053 195.2C222.894 187.51 238.145 183.665 254.806 183.665C275.055 183.665 292.87 188.022 308.249 196.737C323.884 205.452 336.187 217.627 345.159 233.263C349.39 240.433 352.651 248.197 354.942 256.553H303.249C302.879 255.828 302.497 255.113 302.097 254.409C296.715 244.669 289.409 237.236 280.182 232.109C271.211 226.983 260.958 224.42 249.424 224.42C237.889 224.42 227.508 226.983 218.28 232.109C209.053 237.236 201.748 244.669 196.365 254.409C190.983 263.893 188.291 275.299 188.291 288.628C188.291 301.7 190.983 313.106 196.365 322.846C201.748 332.587 209.053 340.02 218.28 345.146C227.508 350.273 237.889 352.836 249.424 352.836C260.958 352.836 271.211 350.273 280.182 345.146C287.422 341.124 293.478 335.681 298.351 328.819H352.344C350.382 334.142 347.987 339.2 345.159 343.993C336.187 359.628 323.884 371.932 308.249 380.903C292.87 389.618 275.055 393.975 254.806 393.975C237.376 393.975 221.868 390.131 208.284 382.441C200.078 377.796 192.902 371.747 186.753 364.297V391.284H141V106H189.06V211.092ZM358.776 280.642C358.925 283.258 359 285.92 359 288.628C359 294.188 358.684 299.556 358.054 304.73H308.645C309.662 299.678 310.171 294.31 310.171 288.628C310.171 285.884 310.055 283.222 309.827 280.642H358.776Z"/></g></defs>
+<path id="top" fill="#0d0f08"/><path id="body" fill="#0d0f08"/><path id="fold" fill="none" stroke="#c9ef54" stroke-width="5" stroke-linecap="round" opacity=".9"/><g id="mark" color="#c9ef54"><use href="#b"/></g>
+<g id="stks"></g></svg></button></div></main></div>
+
+<section class="s"><h2>Holding is silent work. Make it count.</h2>
+<div class="step"><div><h3>Prove your bag</h3><p>Connect your Phantom wallet and Helius reads your balance live. A position checked onchain, instead of a screenshot. Any holder of any Solana token can do it, with no permission from the team.</p></div><div class="demo"><div class="chips" id="tok"><button aria-pressed="true">BONK</button><button aria-pressed="false">WIF</button><button aria-pressed="false">POPCAT</button><button aria-pressed="false">BILLY</button></div><ul class="proof" id="proof"></ul></div></div>
+<div class="step"><div><h3>Hold every day</h3><p>Each day you hold, your streak grows. Life happens, so you can sell up to 20% and keep it. Sell more and it goes back to zero. Four milestones, four badges that can never be traded.</p></div><div class="demo"><div class="year" id="year" role="img" aria-label="365 days. Badges at day 7, 30, 90 and 365."></div><div class="key"><span><i style="background:var(--bronze)"></i>7 Bronze hands</span><span><i style="background:var(--silver)"></i>30 Silver hands</span><span><i style="background:var(--gold)"></i>90 Gold hands</span><span><i style="background:var(--diamond)"></i>365 Diamond hands</span></div></div></div>
+<div class="step"><div><h3>Earn in your token</h3><p>Do content bounties and get paid in the project's own token. A quarter lands right away, the rest over three weeks. Dump early and you lose what has not landed yet. Pick a moment to dump and see.</p></div><div class="demo"><div class="vest" id="vest"></div><p class="out" id="out" aria-live="polite"></p></div></div></section>
+
+<section class="s" style="padding-top:clamp(30px,4vw,60px)"><h2>No bagworks token</h2><div class="facts"><p><b>0</b>protocol tokens. You earn in the token of the project you support, and holders are never asked to buy anything.</p><p><b>any</b>Solana token. Projects do not register. If you hold it, you can bagwork it.</p></div></section>
+
+<section class="s"><h2>What you get</h2><div class="lists"><div><h3>At launch</h3><dl><div><dt>Bag verification</dt><dd>A live balance check and a badge tied to your wallet.</dd></div><div><dt>Hold streaks</dt><dd>Daily checks, per token, from bronze to diamond.</dd></div><div><dt>Content bounties</dt><dd>Paid in the project's token, released over time.</dd></div><div><dt>Bagworker passport</dt><dd>Bags, streaks, bounties and squads in one public profile.</dd></div><div><dt>XP and ranks</dt><dd>From rookie bagworker to legendary bag.</dd></div><div><dt>Squads</dt><dd>Groups of 3 to 15 verified holders.</dd></div></dl></div><div><h3>Later</h3><dl><div><dt>KOL trust score</dt><dd>0 to 1000, with the full dump history in public.</dd></div><div><dt>Bag health score</dt><dd>How strong a community really is, from onchain signals.</dd></div><div><dt>XP across tokens</dt><dd>When a memecoin dies, your XP survives.</dd></div></dl></div></div></section>
+
+<div class="join" id="waitlist"><div><div><h2>Get in early</h2><p>The first 100 get OG status: a badge that stays with your wallet, sent at mainnet launch.</p></div>
+<form novalidate><label>Email<input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label><label>X handle<span class="at"><input name="twitter" autocomplete="off" autocapitalize="none" placeholder="yourhandle"></span></label><label>Solana wallet <small>Optional, needed for the OG badge</small><input name="wallet" autocomplete="off" spellcheck="false" placeholder="Your public address"></label><button class="btn" type="submit">Secure my spot</button><p role="status"></p><p class="note">No spam. Your email is for launch updates only, your wallet for the OG badge only.</p></form></div></div>
+<footer><span>Built on Solana, powered by Helius</span><div><a href="../docs.html">Docs</a><a href="https://x.com/intent/follow?screen_name=bagworksfun" target="_blank" rel="noopener">Follow on X</a></div></footer>
+<div class="sw" role="navigation" aria-label="Compare"><a href="hold.html" aria-current="page">A Hold</a><a href="passport.html">B Passport</a><a href="../index.html">Before</a></div>
+<script type="module">
+import { waitlist } from './waitlist.js';
+const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// the bag
+const B = [[7, 'bronze', 'Bronze', 108, 500, -14], [30, 'silver', 'Silver', 524, 408, 12], [90, 'gold', 'Gold', 320, 262, 6], [365, 'diamond', 'Diamond', 528, 562, -9]];
+$('#stks').innerHTML = B.map(([d, c, n, x, y, r]) => `<g class="at-" data-x="${x}" data-y="${y}" data-r="${r}"><g class="stk"><path d="${burst(62, 54, 16)}" fill="var(--${c})"/><text text-anchor="middle" y="2" style="font:900 34px Any;letter-spacing:-.04em">${d}</text><text text-anchor="middle" y="24" style="font:700 17px Hank">${n}</text></g></g>`).join('');
+function burst(R, r, n) { let s = ''; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, q = i % 2 ? r : R; s += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); } return s + 'Z'; }
+const S = [...document.querySelectorAll('.stk')]; let p = 0, t = 0, down = false, over = false, last = 0, raf = 0;
+function draw(p, w = 0) {
+  const c = 320, W = 178 + 128 * p, y0 = 386 - 218 * p, n = 62 + 14 * p, bot = 652, m = y0 + (bot - y0) * .56, j = w * 5;
+  $('#body').setAttribute('d', `M${c - n} ${y0} C${c - n - 30} ${y0 + 62} ${c - W + j} ${m - 120 * (.4 + p * .6)} ${c - W + j} ${m + 20} C${c - W} ${bot - 20} ${c - W * .8} ${bot} ${c - W * .55} ${bot} L${c + W * .55} ${bot} C${c + W * .8} ${bot} ${c + W} ${bot - 20} ${c + W + j} ${m + 20} C${c + W + j} ${m - 120 * (.4 + p * .6)} ${c + n + 30} ${y0 + 62} ${c + n} ${y0}Z`);
+  const h = 78 + 6 * p, q = n + 44; $('#top').setAttribute('d', `M${c - n + 6} ${y0 + 4} L${c - q} ${y0 - h} Q${c - q * .66} ${y0 - h + 30} ${c - q * .36} ${y0 - h - 6} Q${c} ${y0 - h + 30} ${c + q * .36} ${y0 - h - 6} Q${c + q * .66} ${y0 - h + 30} ${c + q} ${y0 - h} L${c + n - 6} ${y0 + 4}Z`);
+  $('#fold').setAttribute('d', `M${c - n + 4} ${y0} Q${c} ${y0 + 20} ${c + n - 4} ${y0}`); $('#fold').setAttribute('stroke-width', 10);
+  const k = .52 + .5 * p; $('#mark').setAttribute('transform', `translate(${c - 109 * k} ${m - 144 * k + 30}) scale(${k})`);
+  const z = .6 + .4 * p; document.querySelectorAll('.at-').forEach((g) => g.setAttribute('transform', `translate(${320 + (g.dataset.x - 320) * z} ${652 + (g.dataset.y - 652) * z}) rotate(${g.dataset.r}) scale(${.8 + .2 * p})`));
+  document.documentElement.style.setProperty('--p', p.toFixed(3));
+}
+const YEAR = 9000, day = (t) => Math.min(365, Math.floor(365 * Math.pow(Math.min(1, t / YEAR), 2.2)));
+function tick(now) {
+  const dt = Math.min(50, now - last); last = now;
+  if (down && !over) { t += dt; const d = day(t); $('#d').textContent = 'Day ' + d; p += (Math.pow(Math.min(1, t / YEAR), .8) - p) * .2; B.forEach((b, i) => { if (d >= b[0] && !S[i].classList.contains('on')) { S[i].className.baseVal = 'stk on'; $('#dn').textContent = `${b[2]} hands`; navigator.vibrate?.(18); } });
+    if (d >= 365) { over = true; $('#d').textContent = 'Day 365'; $('#dn').textContent = 'Diamond hands. You held.'; p = 1; } draw(p, calm ? 0 : Math.sin(now / 38) * p * .7); }
+  else if (!down && !over && p > .001) { p *= calm ? 0 : .86; draw(p); }
+  else if (over) { draw(1); }
+  if (down && !over || !down && !over && p > .001) raf = requestAnimationFrame(tick); else { raf = 0; if (!over) draw(p = 0); }
+}
+const go = () => { if (down) return; if (over) { over = false; t = 0; p = 0; S.forEach((s) => s.className.baseVal = 'stk'); } down = true; t = 0; S.forEach((s) => s.className.baseVal = 'stk'); $('#dn').textContent = 'Keep holding'; last = performance.now(); raf ||= requestAnimationFrame(tick); };
+const stop = () => { if (!down) return; down = false; if (over) return; const d = day(t); S.forEach((s) => { if (s.classList.contains('on')) s.className.baseVal = 'stk off'; }); $('#d').textContent = 'Back to day 0'; $('#dn').textContent = d < 7 ? 'You let go. Press and hold to try again' : `You let go on day ${d} and lost it all`; raf ||= requestAnimationFrame(tick); };
+const H = $('#hold'); H.addEventListener('pointerdown', (e) => { if (e.button) return; H.setPointerCapture?.(e.pointerId); go(); }); ['pointerup', 'pointercancel', 'blur'].forEach((e) => H.addEventListener(e, stop)); H.addEventListener('contextmenu', (e) => e.preventDefault());
+H.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) go(); } }); H.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') stop(); }); draw(0);
+// prove
+const show = (n) => $('#proof').innerHTML = [['Wallet balance', 'Read live'], ['Token', n], ['Holder badge', 'Minted'], ['XP', '+100']].map(([a, b], i) => `<li style="--i:${i}">${a}<b>${b}</b></li>`).join('');
+$('#tok').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; $('#tok').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); show(b.textContent); }; show('BONK');
+// year
+$('#year').innerHTML = Array.from({ length: 365 }, (_, i) => `<i data-c="${{ 6: 'a', 29: 'b', 89: 'c', 364: 'd' }[i] || 'on'}"></i>`).join('');
+new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const l = $('#year').children; let i = 0; (function f() { const n = calm ? 365 : i + 4; while (i < n && i < 365) l[i].className = l[i++].dataset.c; if (i < 365) requestAnimationFrame(f); })(); }, { threshold: .3 }).observe($('#year'));
+// vesting, the 50,000 BONK example of the docs
+const W = ['Day 0', 'Week 1', 'Week 2', 'Week 3'], n = (x) => x.toLocaleString('en-US'); $('#vest').innerHTML = W.map((w, i) => `<button aria-pressed="false" data-i="${i}"><span>${w}</span><b>12,500</b></button>`).join('');
+const dump = (k) => { [...$('#vest').children].forEach((b, i) => { b.classList.toggle('lost', i > k); b.setAttribute('aria-pressed', i === k); }); $('#out').textContent = k === 3 ? 'You waited. All 50,000 BONK are yours.' : `Dump after ${W[k].toLowerCase()}: you keep ${n(12500 * (k + 1))} BONK and lose ${n(12500 * (3 - k))}.`; };
+$('#vest').onclick = (e) => { const b = e.target.closest('button'); if (b) dump(+b.dataset.i); }; $('#out').textContent = 'Example with a bounty of 50,000 BONK.';
+waitlist($('form'), (again) => { const d = document.createElement('div'); d.className = 'done'; d.tabIndex = -1; d.innerHTML = `<h3>${again ? 'You are already on the list.' : 'You are on the list.'}</h3><p>${again ? 'We have your spot. See you at launch.' : 'Spot secured. We will write to you at launch.'}</p><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/follow?screen_name=bagworksfun">Follow on X</a>`; $('form').replaceWith(d); });
+</script></body></html>
