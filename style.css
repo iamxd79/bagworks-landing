@@ -17,7 +17,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px;b
 h1{font-size:clamp(52px,8.1vw,142px)}h1 span{display:block;white-space:nowrap}#bagw{font-stretch:calc(68% + var(--p,0)*50%);font-weight:900}
 .say p{font-size:clamp(18px,1.5vw,24px);line-height:1.4;max-width:25em;margin:28px 0 26px}.row{display:flex;gap:10px;flex-wrap:wrap}
 .bag{position:relative;align-self:end;display:grid;justify-items:center}
-#hold{border:0;background:none;padding:0;width:min(100%,82vh);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:inherit;display:block;-webkit-tap-highlight-color:transparent}#hold:active{cursor:grabbing}#hold svg{display:block;width:100%;overflow:visible;pointer-events:none}
+#hold{border:0;background:none;padding:0;width:min(92%,82vh);cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;color:inherit;display:block;-webkit-tap-highlight-color:transparent}#hold:active{cursor:grabbing}#hold svg{display:block;width:100%;overflow:visible;pointer-events:none}
 #hold:focus-visible{outline-offset:-6px;border-radius:30px}
 .day{position:absolute;top:0;left:0;right:0;text-align:center;font:800 clamp(24px,2.4vw,38px)/1.1 Any;letter-spacing:-.03em;font-variant-numeric:tabular-nums;pointer-events:none}.day small{display:block;font:500 17px/1.4 Hank;letter-spacing:0;margin-top:6px}
 .stk{transform-box:fill-box;transform-origin:center;opacity:0;scale:1.8;transition:scale .28s cubic-bezier(.2,1.4,.4,1),opacity .1s}.stk.on{opacity:1;scale:1}

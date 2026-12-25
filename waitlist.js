@@ -23,3 +23,7 @@ export function waitlist(form, onDone) {
     btn.disabled = false; btn.textContent = word;
   });
 }
+
+/* The call that was in index.html:
+waitlist($('form'), (again) => { const d = document.createElement('div'); d.className = 'done'; d.tabIndex = -1; d.innerHTML = `<h3>${again ? 'You are already on the list.' : 'You are on the list.'}</h3><p>${again ? 'We have your spot. See you at launch.' : 'Spot secured. We will write to you at launch.'}</p><a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/follow?screen_name=bagworksfun">Follow on X</a>`; $('form').replaceWith(d); });
+*/
