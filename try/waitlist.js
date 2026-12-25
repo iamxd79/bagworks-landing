@@ -19,7 +19,7 @@ export function waitlist(form, onDone) {
       if (r.ok) { mem.set(); onDone(false); return; }
       const err = await r.json().catch(() => ({})); if (err.code === '23505') { mem.set(); onDone(true); return; }
       throw 0;
-    } catch { say.textContent = 'We could not save your spot. Nothing was sent. Try again later, or follow @bagworksfun on X.'; }
+    } catch { say.textContent = 'We could not save your spot. Try again later, or follow @bagworksfun on X.'; }
     btn.disabled = false; btn.textContent = word;
   });
 }
